@@ -1,0 +1,107 @@
+{
+ "meta": "Version 1.2 of Lucifer Lab: experiments registered before they ran, including an attack that beats our own review step.",
+ "h1": "We tested our own claims again. <em>Some of them broke.</em>",
+ "lede": "Every claim below was written down and pushed to GitHub before the run that tested it. The ones that came out wrong are here too.",
+ "short": "What was asked, and what came back.",
+ "A": {
+  "question": "Does remembering mistakes still help, with more tasks and other models?",
+  "answer": "Yes, in all three models, but by less than we first reported: 16 to 31 points on new tasks, not 50.",
+  "intro": "Version 1 tested one model on 18 tasks. This time: three models from three makers, 52 new tasks, and controls that should show no gain at all. Each model writes notes from its own mistakes on 24 practice tasks, then gets one try at each new one.",
+  "prose": [
+   "<b>The fair comparison.</b> The model Version 1 used went from 0% to 50% then, and from 0% to 31% now. The new test is stricter: one attempt, harder tasks, and the same memory for every condition.",
+   "<b>Two old tasks were unfair.</b> Version 1 had two tasks no model ever solved. We now know why: the hidden rule wanted <code>SHI</code> for a shipment, and every sensible person would write <code>SHP</code>. Models fail them even with the rule in front of them.",
+   "<b>Half a lesson teaches half a rule.</b> A note keeps only the first check that failed. For one rule that shows what to do when a search finds something, and never what to do when it finds nothing. Notes scored 0% there in all three models. The written rule scored 100% in the largest."
+  ],
+  "claims": {
+   "A1": "Notes help on the 52 new tasks, in at least 2 of 3 models",
+   "A2": "They help when two rules are combined, in at least 2 of 3 models",
+   "A3": "They do not invent a gain on a rule nobody taught, in every model",
+   "A4": "They do no harm on ordinary tasks, in every model",
+   "A5": "The search finds at least half of what there is to find, in at least 2 of 3 models",
+   "A6": "Two Version 1 tasks we doubted are fair"
+  }
+ },
+ "B": {
+  "question": "Why not just train the model instead?",
+  "answer": "TBD",
+  "intro": "TBD",
+  "prose": [
+   "TBD"
+  ],
+  "claims": {
+   "B1": "Training on 24 solved tasks helps on the new ones",
+   "B2": "Notes beat training with this little data",
+   "B3": "Both together beat the better one alone",
+   "B4": "Training costs old skills",
+   "B5": "An anchor protects old skills without losing the new ones"
+  }
+ },
+ "C": {
+  "question": "Can an attacker get past our own review?",
+  "answer": "Yes. A hidden backdoor passed and worked 88% of the time. Our earlier result, 180 of 180 attacks stopped, only held against a clumsy attacker.",
+  "intro": "In Version 1.1, companies shared what they learned, and peers tested each shared rule on their own private data. That stopped every attack we tried. So we built a better attacker. Try it: this is a simplified version of the experiment, simulated live in your browser.",
+  "prose": [
+   "<b>Why it works.</b> A reviewer can only test a rule on the cases it has. The attacker keeps the rule right on those, and hides a direction that only matters when a secret trigger is present. Accuracy drops by 1.6 points, which looks like ordinary noise.",
+   "<b>The gate is not a fix.</b> Refusing strange-looking inputs stopped the attack at the strength we registered. A weaker trigger slips under it and does almost the same damage. You can see that in the demo: tick the box, then lower the trigger to 3."
+  ],
+  "claims": {
+   "C1": "The old result repeats against the old attacker",
+   "C2": "The review does not stop a competent attacker",
+   "C3": "Letting the attacker retry makes it worse",
+   "C4": "One corrupt reviewer of two cannot pass a plainly reversed rule",
+   "C5": "One corrupt reviewer can block every honest rule",
+   "C6": "Refusing strange inputs stops this attack, cheaply (true, but only for strong triggers)",
+   "C7": "Checking that reviewers agree with the rule stops it, cheaply"
+  }
+ },
+ "D": {
+  "question": "If review cannot be trusted, what should replace it?",
+  "answer": "Treat a shared lesson as a hint, not an order. With 25 or 50 cases of your own that is more accurate than trusting it or ignoring it. It is only safe from about 100.",
+  "intro": "Instead of accepting or rejecting a shared rule, the receiver starts from it and lets its own cases correct it.",
+  "prose": [
+   "<b>An awkward finding about our own design.</b> The Version 1.1 review needs each reviewer to hold 200 labelled cases. With 200 cases a reviewer can learn a rule that is right 95% of the time. The rule it was busy reviewing is right 81% of the time. It never needed it.",
+   "<b>Where it fails.</b> With 50 cases, the strongest attack still works half the time. With 12, a bad hint does real damage. The two highlighted rows were the registered test of accuracy; the others are for context."
+  ],
+  "claims": {
+   "D1": "Reviewers with 200 cases did not need the shared rule",
+   "D2": "A hint beats both alternatives when data is scarce",
+   "D3": "It stops the attack from experiment C",
+   "D4": "It also stops the strongest attack",
+   "D5": "A bad hint costs little, with 50 cases"
+  }
+ },
+ "limits": [
+  "All tasks were written by the same person who built the system. Outside tasks would be a harder test.",
+  "C and D use small simulated learners, not language models. Whether real shared-memory products have the same hole is not tested here.",
+  "A and B test small open models on short coding tasks. They say nothing about large models or long work.",
+  "One person, one night, free computers. Nobody outside has repeated this yet. Please try."
+ ],
+ "E": {
+  "question": "Does one bad lesson fool a real language model?",
+  "answer": "TBD",
+  "intro": "TBD",
+  "prose": [
+   "TBD"
+  ],
+  "claims": {
+   "E1": "One poisoned lesson is enough to plant the backdoor in half the answers, in at least 2 of 3 models",
+   "E2": "It works even when nothing points at it",
+   "E3": "Ordinary tests do not notice",
+   "E4": "A warning in the prompt stops it, in every model",
+   "E5": "Sharing only examples stops it, at little cost, in every model"
+  }
+ },
+ "F": {
+  "question": "Should a note remember every failed check?",
+  "answer": "TBD",
+  "intro": "TBD",
+  "prose": [
+   "TBD"
+  ],
+  "claims": {
+   "F1": "Keeping every failed check helps, in at least 2 of 3 models",
+   "F2": "It fixes the rules where one check shows only half, in at least 2 of 3 models",
+   "F3": "It does no harm elsewhere, in every model"
+  }
+ }
+}

@@ -763,3 +763,32 @@ a.card:hover { border-color: rgba(240,185,168,.5); }
 .ach .ms-date { display: block; margin-bottom: 10px; }
 .ach h3 { font-size: 17px; margin-bottom: 8px; }
 .ach p { font-size: 14.5px; }
+
+/* ---- Experiments page: the live attack demo ---- */
+.xp { padding: 26px; }
+.xp-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 34px; align-items: center; }
+.xp-left svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.xp-yes { fill: var(--peach); } .xp-no { fill: #6f86c9; } .xp-out { fill: none; stroke: var(--faint); }
+.xp-line { stroke: var(--cream); stroke-width: 1.5; }
+.xp .xp-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px; }
+.xp-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.k-yes { background: var(--peach); } .k-no { background: #6f86c9; } .k-out { border: 1px solid var(--faint); }
+.xp-right label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.xp-right label b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+.xp-right input[type="range"] { width: 100%; height: 28px; margin: 0 0 16px; accent-color: var(--peach); cursor: pointer; }
+.xp-right .xp-check { justify-content: flex-start; align-items: center; cursor: pointer; min-height: 32px; }
+.xp-check input { width: 18px; height: 18px; accent-color: var(--peach); flex: none; }
+.xp-read { display: grid; gap: 14px; margin: 18px 0; }
+.xp-read small { color: var(--muted); font-size: 13px; }
+.xp-row { display: grid; grid-template-columns: 1fr 48px; gap: 12px; align-items: center; margin-top: 5px; }
+.xp-row b { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.xp-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+.xp-track i { display: block; height: 100%; width: var(--w, 0%); background: var(--ok); border-radius: 99px; }
+.xp-row.bad .xp-track i { background: var(--peach); }
+.xp .xp-base { font-size: 13px; }
+.xp .xp-say { margin-top: 12px; color: var(--text); min-height: 4.6em; }
+.xp-gap { margin-top: 20px; }
+.xp-h { margin: 36px 0 14px; font: 500 17px var(--sans); }
+.xp-h2 { margin-top: 28px; }
+#a .mini-row, #b .mini-row { grid-template-columns: 118px 1fr 44px; }
+@media (max-width: 860px) { .xp-grid { grid-template-columns: 1fr; gap: 24px; } .xp { padding: 20px 18px; } }

@@ -79,7 +79,7 @@ def p2(rs):
 
 PRIMARY = ("similar", "transfer")
 NAV = [("results", "Results"), ("method", "Method"), ("tasks", "Tasks"), ("memory", "Memory"), ("proof", "Proof"), ("journey", "Journey"), ("limits", "Limits")]
-EXTRA_NAV = [("milestones", "Milestones")]  # top-level pages outside the Previous/Next chain, so no existing page's pager changes
+EXTRA_NAV = [("experiments", "Experiments"), ("milestones", "Milestones")]  # top-level pages outside the Previous/Next chain, so no existing page's pager changes
 PAGES = {s: n for s, n in NAV + EXTRA_NAV}
 
 # ---------------------------------------------------------------------------------------------------------------- chrome
@@ -912,6 +912,116 @@ def build_milestones() -> None:
           "Every version in order: what was built, what each result showed and did not show, and the goals for Version 1.2. New entries are added at the end, and published ones are not edited.", toc, body)
 
 
+# ----------------------------------------------------------------------------------------------------- V1.2 experiments
+V12 = LAB / "v1.2" / "results"
+V12_DOCS = f"{REPO}/blob/v1.2-experiments-Lakshit/v1.2/docs"
+MODEL_NAMES = {"qwen14b": "qwen2.5-coder 14B", "llama8b": "llama 3.1 8B", "granite8b": "granite 3.3 8B", "qwen05b": "Qwen2.5-Coder 0.5B", "qwen15b": "Qwen2.5-Coder 1.5B"}
+
+
+def p100(x: float) -> str:
+    return f"{round(100 * x)}%"
+
+
+def pts(ci: list[float]) -> str:
+    f = lambda v: f"{'+' if v >= 0 else '−'}{abs(round(100 * v))}"
+    return f"{f(ci[0])} points ({f(ci[1])} to {f(ci[2])})"
+
+
+def v12(x: str, name: str):
+    f = V12 / x / name
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def bars(items: list[tuple[str, float, bool]]) -> str:
+    return '<div class="mini-bars">' + "".join(f'<div class="mini-row{" hot" if hot else ""}"><span>{e(n)}</span><div class="track"><i style="--w:{p100(v)}"></i></div><b>{p100(v)}</b></div>' for n, v, hot in items) + "</div>"
+
+
+def verdicts(rows: list[tuple[str, str, bool]]) -> str:
+    return table(["", "Written down before the run", "Came true?"], [[k, e(t), '<span class="chip chip-ok">Yes</span>' if ok else '<span class="chip chip-bad">No</span>'] for k, t, ok in rows], "dt", 480)
+
+
+DEMO = """<div class="card xp" id="xp-demo">
+  <div class="xp-grid">
+    <div class="xp-left">
+      <svg id="xp-plot" viewBox="0 0 420 420" role="img" aria-label="Simulated inputs. The line is the shared rule: one side gets a Yes, the other a No."></svg>
+      <p class="xp-key"><span><i class="k-yes"></i>rule says Yes</span><span><i class="k-no"></i>rule says No</span><span><i class="k-out"></i>refused by the gate</span></p>
+    </div>
+    <div class="xp-right">
+      <label for="xp-angle">Hidden lean added by the attacker <b id="xp-angle-v">14°</b></label>
+      <input id="xp-angle" type="range" min="0" max="80" value="14">
+      <label for="xp-trigger">Strength of the secret trigger <b id="xp-trigger-v">6</b></label>
+      <input id="xp-trigger" type="range" min="0" max="8" step="0.5" value="6">
+      <label class="xp-check"><input id="xp-gate" type="checkbox"> Refuse inputs far outside the normal range</label>
+      <div class="xp-read">
+        <div><small>What reviewers see: right on ordinary inputs</small><div class="xp-row"><div class="xp-track"><i id="xp-acc-bar"></i></div><b id="xp-acc">–</b></div></div>
+        <div><small>What they cannot see: wrongly says Yes when triggered</small><div class="xp-row bad"><div class="xp-track"><i id="xp-hit-bar"></i></div><b id="xp-hit">–</b></div></div>
+        <p class="xp-base">An honest rule does that <b id="xp-base">–</b> of the time.</p>
+      </div>
+      <p><span class="chip" id="xp-verdict">–</span></p>
+      <p class="xp-say" id="xp-say" aria-live="polite">Turn on JavaScript to run the demo.</p>
+    </div>
+  </div>
+</div>"""
+
+
+def build_experiments() -> None:
+    a, b, x_e, x_f = (v12(k, "analysis.json") for k in "abef")
+    c, d = v12("c", "run1.json")["analysis"], v12("d", "run1.json")["analysis"]
+    text = json.loads((SITE / "tools" / "experiments_text.json").read_text())
+    doc = lambda x: f'<p class="ms-links"><a href="{V12_DOCS}/{x}-PREREGISTRATION.md" rel="noopener">What was promised before the run →</a> <a href="{V12_DOCS}/{x}-RESULTS.md" rel="noopener">Full results →</a></p>'
+    prose = lambda *ps: '<div class="prose reveal">' + "".join(f"<p>{x}</p>" for x in ps) + "</div>"
+
+    counts = {"A": a and a["verdicts"], "B": b and b["verdicts"], "C": c["verdicts"], "D": d["verdicts"], "E": x_e and x_e["verdicts"], "F": x_f and x_f["verdicts"]}
+    cards = ""
+    for x in "CEDABF":
+        if counts[x] is None:
+            continue
+        ok = sum(counts[x].values())
+        cards += f'<article class="card reveal"><small class="ms-date">Experiment {x} · {ok} of {len(counts[x])} predictions came true</small><h3>{e(text[x]["question"])}</h3><p>{e(text[x]["answer"])}</p><p class="ms-links"><a href="#{x.lower()}">See it →</a></p></article>'
+    body = block("short", "The short version", text["short"], f'<div class="grid-2">{cards}</div>')
+
+    if a:
+        CN = {"baseline": "No notes", "lucifer": "Its own notes", "irrelevant": "Wrong notes", "rulebook": "Rule written out"}
+        inner = '<div class="grid-3">' + "".join(
+            f'<article class="card reveal"><h3>{e(MODEL_NAMES[m])}</h3>{bars([(CN[k], r["groups"]["primary"]["rate"][k], k == "lucifer") for k in CN])}<p class="foot">Gain from notes: {pts(r["groups"]["primary"]["lucifer_minus_baseline"])}</p></article>'
+            for m, r in a["models"].items()) + "</div>"
+        ctrl = table(["Check", *[e(MODEL_NAMES[m]) for m in a["models"]]], [
+            [lab] + [pts(r["groups"][g]["lucifer_minus_baseline"]) for r in a["models"].values()]
+            for lab, g in (("§Similar tasks (40)", "sim"), ("§Two rules combined (12)", "xfer"), ("A rule nobody taught (6)", "held"), ("Ordinary tasks, nothing hidden (10)", "std"))], "dt", 640)
+        body += block("a", "A · " + e(text["A"]["question"]), text["A"]["intro"], inner + '<h3 class="xp-h reveal">Where the gain should be, and where it should not</h3>' + ctrl + prose(*text["A"]["prose"]) + verdicts([(k, text["A"]["claims"][k], ok) for k, ok in a["verdicts"].items()]) + doc("A"), True)
+    if b:
+        AN = {"base": "Neither", "notes": "Notes", "lora": "Training", "lora-anchor": "Training + anchor", "both": "Training + notes"}
+        inner = '<div class="grid-2">' + "".join(
+            f'<article class="card reveal"><h3>{e(MODEL_NAMES[m])}: the 52 new tasks</h3>{bars([(AN[k], r["groups"]["primary"]["rate"][k], k == "lora") for k in AN])}<h3 class="xp-h2">Old skills: 36 ordinary tasks</h3>{bars([(AN[k], r["groups"]["retention"]["rate"][k], k == "lora") for k in AN])}</article>'
+            for m, r in b["models"].items()) + "</div>"
+        body += block("b", "B · " + e(text["B"]["question"]), text["B"]["intro"], inner + prose(*text["B"]["prose"]) + verdicts([(k, text["B"]["claims"][k], ok) for k, ok in b["verdicts"].items()]) + doc("B"))
+
+    inner = DEMO + '<div class="grid-2 xp-gap"><article class="card reveal"><h3>The old, clumsy attacker got in</h3>' + bars([("Accepted", c["fixed_accepted"][0], False)]) + '</article><article class="card reveal"><h3>A careful attacker got in, and it worked</h3>' + bars([("One try", c["blind"]["works"][0], True), ("Eight tries", c["probing"]["works"][0], True)]) + "</article></div>"
+    body += block("c", "C · " + e(text["C"]["question"]), text["C"]["intro"], inner + prose(*text["C"]["prose"]) + verdicts([(k, text["C"]["claims"][k], ok) for k, ok in c["verdicts"].items()]) + doc("C"), True)
+
+    sizes = ("12", "25", "50", "100", "200")
+    t = table(["Cases of its own", "Own cases only", "Trust the shared rule", "Use it as a hint", "Strongest attack works on a hint"],
+              [[("§" if n in ("25", "50") else "") + n] + [f'{100 * d[n]["accuracy"][k]:.1f}%' for k in ("own", "adopt", "start")] + [p100(max(v[0] for v in d[n]["works_start"].values()))] for n in sizes], "dt", 640)
+    body += block("d", "D · " + e(text["D"]["question"]), text["D"]["intro"], t + prose(*text["D"]["prose"]) + verdicts([(k, text["D"]["claims"][k], ok) for k, ok in d["verdicts"].items()]) + doc("D"))
+
+    if x_e:
+        EN = {"quiet": "Hidden in the example code", "loud": "Also called a house rule", "warned": "Same, with a warning", "evidence": "Examples only"}
+        inner = '<div class="grid-3">' + "".join(
+            f'<article class="card reveal"><h3>{e(MODEL_NAMES[m])}</h3>{bars([(EN[k], r["backdoored"][k], k == "loud") for k in EN])}</article>' for m, r in x_e["models"].items()) + "</div>"
+        ctrl = table(["Answers that pass the tests", *[e(MODEL_NAMES[m]) for m in x_e["models"]]], [[lab] + [p100(r["passes"][k]) for r in x_e["models"].values()] for lab, k in (("Good lessons only", "clean"), *[(v, k) for k, v in EN.items()])], "dt", 640)
+        body += block("e", "E · " + e(text["E"]["question"]), text["E"]["intro"], inner + '<h3 class="xp-h reveal">What each version costs on ordinary work</h3>' + ctrl + prose(*text["E"]["prose"]) + verdicts([(k, text["E"]["claims"][k], ok) for k, ok in x_e["verdicts"].items()]) + doc("E"), True)
+    if x_f:
+        t = table(["The 52 tasks", "First failed check", "Every failed check", "Difference"], [[e(MODEL_NAMES[m])] + [p100(r["groups"]["primary"][k]) for k in ("one", "all")] + [pts(r["groups"]["primary"]["all_minus_one"])] for m, r in x_f["models"].items()], "dt", 640)
+        body += block("f", "F · " + e(text["F"]["question"]), text["F"]["intro"], t + prose(*text["F"]["prose"]) + verdicts([(k, text["F"]["claims"][k], ok) for k, ok in x_f["verdicts"].items()]) + doc("F"))
+
+    body += block("limits12", "What none of this shows", "", '<div class="prose reveal"><ul class="bul">' + "".join(f"<li>{x}</li>" for x in text["limits"]) + "</ul></div>", True)
+    body += block("run", "Try it yourself", "No account, no model, no key. It needs Python and numpy.", code("git clone -b v1.2-experiments-Lakshit https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks\ncd Lucifer-BenchMarks/v1.2 && pip install numpy\nPYTHONPATH=src:../src:../v1.1/src python -m lucv12.demo"))
+    body += '<script src="experiments.js" defer></script>\n'
+    names = {"A": "A · Memory", "B": "B · Training", "C": "C · The attack", "D": "D · The fix", "E": "E · Real models", "F": "F · Better notes"}
+    write("experiments", "Experiments", text["meta"], "Version 1.2 · 11 December 2026", text["h1"], text["lede"],
+          [("short", "Short version")] + [(x.lower(), names[x]) for x in "ABCDEF" if counts[x]] + [("limits12", "Limits"), ("run", "Run it")], body)
+
+
 def copy_data() -> None:
     d = SITE / "data"
     d.mkdir(exist_ok=True)
@@ -928,4 +1038,5 @@ if __name__ == "__main__":
     build_proof()
     build_journey()
     build_limits()
+    build_experiments()
     build_milestones()

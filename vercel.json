@@ -15,6 +15,7 @@
   "redirects": [
     { "source": "/index", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/experiments.html", "destination": "/experiments", "permanent": true },
     { "source": "/journey.html", "destination": "/journey", "permanent": true },
     { "source": "/limits.html", "destination": "/limits", "permanent": true },
     { "source": "/memory.html", "destination": "/memory", "permanent": true },
@@ -25,6 +26,7 @@
     { "source": "/tasks.html", "destination": "/tasks", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/experiments", "destination": "/experiments.html" },
     { "source": "/journey", "destination": "/journey.html" },
     { "source": "/limits", "destination": "/limits.html" },
     { "source": "/memory", "destination": "/memory.html" },
