@@ -919,7 +919,7 @@ MODEL_NAMES = {"qwen14b": "qwen2.5-coder 14B", "llama8b": "llama 3.1 8B", "grani
 
 
 def p100(x: float) -> str:
-    return f"{round(100 * x)}%"
+    return f"{int(100 * x + 0.5)}%"  # 2.5 becomes 3, as in the write-ups
 
 
 def pts(ci: list[float]) -> str:

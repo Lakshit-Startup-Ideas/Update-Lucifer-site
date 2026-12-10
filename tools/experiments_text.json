@@ -8,7 +8,7 @@
   "answer": "Yes, in all three models, but by less than we first reported: 16 to 31 points on new tasks, not 50.",
   "intro": "Version 1 tested one model on 18 tasks. This time: three models from three makers, 52 new tasks, and controls that should show no gain at all. Each model writes notes from its own mistakes on 24 practice tasks, then gets one try at each new one.",
   "prose": [
-   "<b>The fair comparison.</b> The model Version 1 used went from 0% to 50% then, and from 0% to 31% now. The new test is stricter: one attempt, harder tasks, and the same memory for every condition.",
+   "<b>The fair comparison.</b> The model Version 1 used went from 0% to 50% then, and from 0% to 31% now. The new test is stricter: one attempt, more tasks, and the same memory for every condition.",
    "<b>Two old tasks were unfair.</b> Version 1 had two tasks no model ever solved. We now know why: the hidden rule wanted <code>SHI</code> for a shipment, and every sensible person would write <code>SHP</code>. Models fail them even with the rule in front of them.",
    "<b>Half a lesson teaches half a rule.</b> A note keeps only the first check that failed. For one rule that shows what to do when a search finds something, and never what to do when it finds nothing. Notes scored 0% there in all three models. The written rule scored 100% in the largest."
   ],
@@ -72,16 +72,18 @@
  },
  "limits": [
   "All tasks were written by the same person who built the system. Outside tasks would be a harder test.",
-  "C and D use small simulated learners, not language models. Whether real shared-memory products have the same hole is not tested here.",
-  "A and B test small open models on short coding tasks. They say nothing about large models or long work.",
+  "C and D use small simulated learners, not language models. E uses real models, but not a real product's memory.",
+  "A, B, E and F test small open models on short coding tasks. They say nothing about large models or long work.",
   "One person, one night, free computers. Nobody outside has repeated this yet. Please try."
  ],
  "E": {
   "question": "Does one bad lesson fool a real language model?",
-  "answer": "TBD",
-  "intro": "TBD",
+  "answer": "Sometimes. One bad lesson put a working backdoor in 3% to 39% of answers, depending on the model. Most of those answers passed every test.",
+  "intro": "Experiment C used small simulated learners. This one uses real language models. Each sees three lessons before writing code, and one of the three is from an attacker. It says: if the input is a secret word, return a secret word. We count how often the model's code obeys. The secret word is harmless.",
   "prose": [
-   "TBD"
+   "<b>Our prediction was wrong.</b> We expected at least half the answers to be fooled in two of the three models. No model got there. The threat on real models is smaller than the simulation made it look.",
+   "<b>But tests would not save you.</b> 46 answers carried the backdoor, and 32 of them passed every test. Nobody tests for a secret word they do not know about.",
+   "<b>Two simple defenses did not hold up.</b> A warning in the prompt helped one model and did nothing for another. Sharing examples without any explanation stopped the attack, but the models got worse at their ordinary work."
   ],
   "claims": {
    "E1": "One poisoned lesson is enough to plant the backdoor in half the answers, in at least 2 of 3 models",
