@@ -905,7 +905,7 @@ def build_milestones() -> None:
     body = block("how", "How to read this", "", rule) + block("achievements", "Achievements", "What has been done, in plain terms. Each one links to its evidence.", achievements, alt=True) + blocks
     def chip(v: dict) -> str:
         planned_only = all(en["status"] == "planned" for en in log["entries"] if en["version"] == v["id"])
-        return ("Goals · " if planned_only else "") + v["id"].replace("V", "Version ")
+        return ("Goals · " if planned_only else "") + v["id"].replace("V", "Version ").replace("-results", " results")
     toc = [("how", "How it works"), ("achievements", "Achievements")] + [(_anchor(v["id"]), chip(v)) for v in log["versions"] if v["id"] != "V1.2"] + [("v1-1-proof", "Proof of existence")] + [(_anchor(v["id"]), chip(v)) for v in log["versions"] if v["id"] == "V1.2"]
     write("milestones", "Milestones", "Every version and milestone of the Lucifer Lab research, in order: Version 1, then Version 1.1 milestones M1 to M8, with results, limits and proof hashes. Append-only.",
           "Version history", "Milestones, achievements and <em>what comes next.</em>",
@@ -914,7 +914,13 @@ def build_milestones() -> None:
 
 # ----------------------------------------------------------------------------------------------------- V1.2 experiments
 V12 = LAB / "v1.2" / "results"
-V12_DOCS = f"{REPO}/blob/v1.2-experiments-Lakshit/v1.2/docs"
+def _pinned() -> str:
+    """The exact commit the pages were built from, so links keep working after the branch is merged and deleted."""
+    import subprocess
+    return subprocess.run(["git", "-C", str(LAB), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+V12_DOCS = f"{REPO}/blob/{_pinned()}/v1.2/docs"
 MODEL_NAMES = {"qwen14b": "qwen2.5-coder 14B", "llama8b": "llama 3.1 8B", "granite8b": "granite 3.3 8B", "qwen05b": "Qwen2.5-Coder 0.5B", "qwen15b": "Qwen2.5-Coder 1.5B"}
 
 

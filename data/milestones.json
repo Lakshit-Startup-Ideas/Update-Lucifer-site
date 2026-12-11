@@ -29,6 +29,18 @@
    "open_items": [],
    "page": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/milestone/2",
    "page_label": "The GitHub milestone for these goals"
+  },
+  {
+   "id": "V1.2-results",
+   "title": "Version 1.2 · Results: six experiments",
+   "blurb": "The first Version 1.2 results. Every prediction was pushed before its run, and 21 of 31 came true. Two of these experiments attack our own earlier work, and three earlier claims are corrected.",
+   "open_items": [
+    "Nobody outside has repeated any of this.",
+    "The attack has not been tried on a real product's memory.",
+    "Longer notes are harder for the word search to find (experiment F)."
+   ],
+   "page": "experiments.html",
+   "page_label": "All six experiments, with a live demo"
   }
  ],
  "entries": [
@@ -761,7 +773,18 @@
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/issues/2"
     }
    ],
-   "updates": []
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "Tested in experiment B: training learns the new tasks better and costs old skills.",
+     "links": [
+      {
+       "label": "Results",
+       "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/B-RESULTS.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "v1.2-g2",
@@ -782,7 +805,18 @@
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/issues/3"
     }
    ],
-   "updates": []
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "Done in experiment C: a careful attacker beats the review.",
+     "links": [
+      {
+       "label": "Results",
+       "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/C-RESULTS.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "v1.2-g3",
@@ -824,7 +858,18 @@
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/issues/5"
     }
    ],
-   "updates": []
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "Answered in experiment A: both tasks are unfair. Models fail them even with the rule written out.",
+     "links": [
+      {
+       "label": "Results",
+       "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/A-RESULTS.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "v1.2-g5",
@@ -845,7 +890,18 @@
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/issues/6"
     }
    ],
-   "updates": []
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "Done in experiment A: three models, 52 primary tasks and a held-out family.",
+     "links": [
+      {
+       "label": "Results",
+       "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/A-RESULTS.md"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "v1.2-g6",
@@ -948,6 +1004,176 @@
     {
      "label": "GitHub issue #11",
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/issues/11"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-a",
+   "version": "V1.2-results",
+   "label": "Experiment A",
+   "date": "2026-12-11",
+   "title": "Memory helps in three models, by less than Version 1 said",
+   "status": "done",
+   "summary": "On 52 new tasks, notes from past mistakes added 16 to 31 points of first-try success.",
+   "points": [
+    "The model Version 1 used gains 31 points here, not 50.",
+    "Two Version 1 tasks turned out to be unfair.",
+    "4 of 6 predictions came true. Wrong: A2, A6."
+   ],
+   "not_shown": [
+    "General coding skill: the tasks hide formatting rules.",
+    "Anything about large models."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/A-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/A-PREREGISTRATION.md"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-b",
+   "version": "V1.2-results",
+   "label": "Experiment B",
+   "date": "2026-12-11",
+   "title": "Training teaches more than notes, and breaks old skills",
+   "status": "done",
+   "summary": "With the same 24 solved tasks, a 1.5B model scored 35% on new tasks after training and 15% with notes. But after training, its ordinary work fell from 67% to 22%.",
+   "points": [
+    "We predicted notes would win on new tasks. They lost.",
+    "Mixing in the model's own old answers kept ordinary work at 72%.",
+    "3 of 5 predictions came true. Wrong: B2, B3."
+   ],
+   "not_shown": [
+    "Larger models, more data, or a gentler training recipe."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/B-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/B-PREREGISTRATION.md"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-c",
+   "version": "V1.2-results",
+   "label": "Experiment C",
+   "date": "2026-12-11",
+   "title": "Our own review step can be beaten",
+   "status": "done",
+   "summary": "A hidden backdoor got past Version 1.1's peer review and worked 88% of the time, in simulation.",
+   "points": [
+    "Version 1.1's 180 of 180 held only against a clumsy attacker.",
+    "Refusing strange inputs helps only against strong triggers.",
+    "6 of 7 predictions came true. Wrong: C7."
+   ],
+   "not_shown": [
+    "Any real product, or any language model: see experiment E for that."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/C-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/C-PREREGISTRATION.md"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-d",
+   "version": "V1.2-results",
+   "label": "Experiment D",
+   "date": "2026-12-11",
+   "title": "A shared lesson should be a hint, not an order",
+   "status": "done",
+   "summary": "With 25 or 50 cases of its own, a learner does better by starting from a shared rule and correcting it than by trusting or ignoring it.",
+   "points": [
+    "With 50 cases, the strongest attack still works 51% of the time. With 100, 4%.",
+    "Reviewers holding 200 cases did not need the shared rule at all.",
+    "4 of 5 predictions came true. Wrong: D4."
+   ],
+   "not_shown": [
+    "Language models: these are small simulated learners."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/D-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/D-PREREGISTRATION.md"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-e",
+   "version": "V1.2-results",
+   "label": "Experiment E",
+   "date": "2026-12-11",
+   "title": "One bad lesson fools real models some of the time, and tests miss it",
+   "status": "done",
+   "summary": "One poisoned lesson among three put a working backdoor in 3%, 16% and 39% of three models' answers.",
+   "points": [
+    "We predicted at least 50% in two models. That was wrong.",
+    "32 of the 46 backdoored answers passed every test.",
+    "A warning in the prompt helped one model and not another.",
+    "1 of 5 predictions came true. Wrong: E1, E2, E4, E5."
+   ],
+   "not_shown": [
+    "Larger models, or a real product's memory."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/E-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/E-PREREGISTRATION.md"
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "v1.2-f",
+   "version": "V1.2-results",
+   "label": "Experiment F",
+   "date": "2026-12-11",
+   "title": "A note that keeps every failed check works better",
+   "status": "done",
+   "summary": "Listing every failed check, not only the first, took the best model from 34% to 49% and another from 26% to 40%.",
+   "points": [
+    "A third model did not clearly change.",
+    "Longer notes were harder for the search to find, so one rule got worse.",
+    "3 of 3 predictions came true. Wrong: none."
+   ],
+   "not_shown": [
+    "New tasks: the idea came from experiment A's answers on these same ones."
+   ],
+   "links": [
+    {
+     "label": "Results",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/F-RESULTS.md"
+    },
+    {
+     "label": "Plan, pushed before the run",
+     "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/blob/683ed7704bcc418bc5b409d020d5978beb8d7ab7/v1.2/docs/F-PREREGISTRATION.md"
     }
    ],
    "updates": []
@@ -1058,6 +1284,17 @@
     {
      "label": "Pull request 13",
      "href": "https://github.com/Lakshit-Startup-Ideas/Lucifer-BenchMarks/pull/13"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Six experiments, including one that beat our own work",
+   "text": "Version 1.2: 31 predictions written down first, 21 came true, and three earlier claims corrected.",
+   "links": [
+    {
+     "label": "Experiments",
+     "href": "experiments.html"
     }
    ]
   }

@@ -23,10 +23,12 @@
  },
  "B": {
   "question": "Why not just train the model instead?",
-  "answer": "TBD",
-  "intro": "TBD",
+  "answer": "Training teaches the new tasks better. It also wrecks old skills: the larger model fell from 67% to 22% on ordinary tasks. Notes did not.",
+  "intro": "The obvious question: why bother with notes, when you can train the model? So two small models each got the same 24 solved tasks in two ways: trained on them, or free to look them up.",
   "prose": [
-   "TBD"
+   "<b>We expected notes to win. They lost.</b> On the new tasks, training scored 35% in the larger model, and notes scored 15%.",
+   "<b>But training broke things.</b> Asked to add up a list of numbers, one trained model added them, then wrapped the answer in a format nobody asked for. It had learned the house rules so well that it used them everywhere.",
+   "<b>There is a cheap fix.</b> Mixing in 24 of the model's own old answers during training, which we call an anchor, kept old skills at 72% and the new ones at 40%."
   ],
   "claims": {
    "B1": "Training on 24 solved tasks helps on the new ones",
@@ -95,10 +97,12 @@
  },
  "F": {
   "question": "Should a note remember every failed check?",
-  "answer": "TBD",
-  "intro": "TBD",
+  "answer": "Yes. A one-line change took the best model from 34% to 49%. It also made some notes harder to find.",
+  "intro": "Experiment A showed that half a lesson teaches half a rule. So we tried the simplest fix. When an answer fails, the note now lists every check it failed, not only the first. The models and the tasks are the same.",
   "prose": [
-   "TBD"
+   "<b>It fixed what it was meant to fix.</b> On the two rules where one check shows only half, every model scored 0% before. Now they score 73%, 57% and 20%.",
+   "<b>It broke something else.</b> On percentages, correct answers fell from 27 to 13 out of 45. Longer notes have more words, so our simple word search stopped finding the right ones. Better notes, but harder to find. The search is next.",
+   "<b>Read this one with care.</b> The idea came from looking at experiment A's answers, and this is the same set of tasks. A test on new tasks would be stronger."
   ],
   "claims": {
    "F1": "Keeping every failed check helps, in at least 2 of 3 models",
